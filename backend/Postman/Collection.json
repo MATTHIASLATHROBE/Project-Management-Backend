@@ -1,0 +1,609 @@
+{
+	"info": {
+		"_postman_id": "daf33aab-c2a4-4d7f-9dfc-d9d94085f506",
+		"name": "Project_Manager",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48198725",
+		"_collection_link": "https://lathrobematthias738-6744621.postman.co/workspace/Backend-project~d5e92f30-c388-4270-87dc-48d8dfc132f7/collection/48198725-daf33aab-c2a4-4d7f-9dfc-d9d94085f506?action=share&source=collection_link&creator=48198725"
+	},
+	"item": [
+		{
+			"name": "User APIs",
+			"item": [
+				{
+					"name": "login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Post-response script: store token in collection variable\r",
+									"try {\r",
+									"  const data = pm.response.json();\r",
+									"  // adjust data.token to match your API's JSON path\r",
+									"  if (data && data.token) {\r",
+									"    pm.collectionVariables.set(\"token\", data.token);\r",
+									"    console.log(\"Token saved to collection variable\");\r",
+									"  } else {\r",
+									"    console.warn(\"Token not found in response\");\r",
+									"  }\r",
+									"} catch (e) {\r",
+									"  console.error(\"Failed to parse response JSON:\", e);\r",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "Name",
+									"value": "Matthias",
+									"type": "text"
+								},
+								{
+									"key": "Email",
+									"value": "math@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "Password",
+									"value": "ma.12.34",
+									"type": "text"
+								},
+								{
+									"key": "Role",
+									"value": "Admin",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:9000/user/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"user",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Single User",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:9000/user/profile/692c00f06d7165a3c63b983d",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"user",
+								"profile",
+								"692c00f06d7165a3c63b983d"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9000/user/updateUser/692c0bacc045141cb508e8d0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"user",
+								"updateUser",
+								"692c0bacc045141cb508e8d0"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SignUp",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"Name\": \"Matthias\",\n    \"Email\": \"matthiad@gmail.com\",\n    \"Password\": \"Math123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9000/user/signup",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"user",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9000/user/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"user",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Logout User",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Project",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:9000/user/project",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"user",
+								"project"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Project APIs",
+			"item": [
+				{
+					"name": "Create Project",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// {\r\n//   \"Name\": \"Website Redesign\",\r\n//   \"Description\": \"Redesign the company website to improve user experience and mobile responsiveness.\",\r\n//   \"Status\": \"Pending\",\r\n//   \"Priority\": \"High\",\r\n//   \"Category\": \"Design & Development\",\r\n//   \"Created_By\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Project_Manager\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Team_Members\": [\"692c00f06d7165a3c63b983d\", \"692c0bacc045141cb508e8d0\", \"692c0c4dc045141cb508e8d3\",\"692c0c8fc045141cb508e8d6\"],\r\n//   \"Started\": \"2025-11-01\",\r\n//   \"Deadline\": \"2026-01-15\",\r\n//   \"Note\": \"Ensure SEO best practices are followed.\"\r\n// }\r\n \r\n {\r\n    \"Name\": \"E-commerce Platform\",\r\n    \"Description\": \"Build a scalable e-commerce platform for electronics and apparel.\",\r\n    \"Status\": \"Pending\",\r\n    \"Priority\": \"High\",\r\n    \"Category\": \"Software Development\",\r\n    \"Project_Manager\": \"695286854b72bf7ec6d27b10\",\r\n    \"Team_Members\": [\"6952882f4b72bf7ec6d27b14\"],\r\n    \"Started\": \"2025-10-15\",\r\n    \"Deadline\": \"2026-02-28\",\r\n    \"Note\": \"Integrate payment gateway and inventory management.\"\r\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9000/project/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"project",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Project",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// {\r\n//   \"Name\": \"Website Redesign\",\r\n//   \"Description\": \"Redesign the company website to improve user experience and mobile responsiveness.\",\r\n//   \"Status\": \"Pending\",\r\n//   \"Priority\": \"High\",\r\n//   \"Category\": \"Design & Development\",\r\n//   \"Created_By\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Project_Manager\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Team_Members\": [\"692c00f06d7165a3c63b983d\", \"692c0bacc045141cb508e8d0\", \"692c0c4dc045141cb508e8d3\",\"692c0c8fc045141cb508e8d6\"],\r\n//   \"Started\": \"2025-11-01\",\r\n//   \"Deadline\": \"2026-01-15\",\r\n//   \"Note\": \"Ensure SEO best practices are followed.\"\r\n// }\r\n \r\n {\r\n    \"Name\": \"E-commerce Platform\",\r\n    \"Description\": \"Build a scalable e-commerce platform for electronics and apparel.\",\r\n    \"Status\": \"Pending\",\r\n    \"Priority\": \"High\",\r\n    \"Category\": \"Software Development\",\r\n    \"Created_By\": \"692c00f06d7165a3c63b983d\",\r\n    \"Project_Manager\": \"692c00f06d7165a3c63b983d\",\r\n    \"Team_Members\": [\"692c00f06d7165a3c63b983d\",\"692c0bacc045141cb508e8d0\",\"692c0c4dc045141cb508e8d3\",\"692c0c8fc045141cb508e8d6\"],\r\n    \"Started\": \"2025-10-15\",\r\n    \"Deadline\": \"2026-02-28\",\r\n    \"Note\": \"Integrate payment gateway and inventory management.\"\r\n  }"
+						},
+						"url": {
+							"raw": "http://localhost:9000/project/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"project",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project By Id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// {\r\n//   \"Name\": \"Website Redesign\",\r\n//   \"Description\": \"Redesign the company website to improve user experience and mobile responsiveness.\",\r\n//   \"Status\": \"Pending\",\r\n//   \"Priority\": \"High\",\r\n//   \"Category\": \"Design & Development\",\r\n//   \"Created_By\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Project_Manager\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Team_Members\": [\"692c00f06d7165a3c63b983d\", \"692c0bacc045141cb508e8d0\", \"692c0c4dc045141cb508e8d3\",\"692c0c8fc045141cb508e8d6\"],\r\n//   \"Started\": \"2025-11-01\",\r\n//   \"Deadline\": \"2026-01-15\",\r\n//   \"Note\": \"Ensure SEO best practices are followed.\"\r\n// }\r\n \r\n {\r\n    \"Name\": \"E-commerce Platform\",\r\n    \"Description\": \"Build a scalable e-commerce platform for electronics and apparel.\",\r\n    \"Status\": \"Pending\",\r\n    \"Priority\": \"High\",\r\n    \"Category\": \"Software Development\",\r\n    \"Created_By\": \"692c00f06d7165a3c63b983d\",\r\n    \"Project_Manager\": \"692c00f06d7165a3c63b983d\",\r\n    \"Team_Members\": [\"692c00f06d7165a3c63b983d\",\"692c0bacc045141cb508e8d0\",\"692c0c4dc045141cb508e8d3\",\"692c0c8fc045141cb508e8d6\"],\r\n    \"Started\": \"2025-10-15\",\r\n    \"Deadline\": \"2026-02-28\",\r\n    \"Note\": \"Integrate payment gateway and inventory management.\"\r\n  }"
+						},
+						"url": {
+							"raw": "http://localhost:9000/project/get/692c15dd05b1b30f4fdc7082",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"project",
+								"get",
+								"692c15dd05b1b30f4fdc7082"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Project",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// {\r\n//   \"Name\": \"Website Redesign\",\r\n//   \"Description\": \"Redesign the company website to improve user experience and mobile responsiveness.\",\r\n//   \"Status\": \"Pending\",\r\n//   \"Priority\": \"High\",\r\n//   \"Category\": \"Design & Development\",\r\n//   \"Created_By\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Project_Manager\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Team_Members\": [\"692c00f06d7165a3c63b983d\", \"692c0bacc045141cb508e8d0\", \"692c0c4dc045141cb508e8d3\",\"692c0c8fc045141cb508e8d6\"],\r\n//   \"Started\": \"2025-11-01\",\r\n//   \"Deadline\": \"2026-01-15\",\r\n//   \"Note\": \"Ensure SEO best practices are followed.\"\r\n// }\r\n\r\n{\r\n    \"Team_Members\": [\"6952882f4b72bf7ec6d27b14\"]\r\n}\r\n \r\n//  {\r\n//     \"Name\": \"E-commerce Platform\",\r\n//     \"Description\": \"Build a scalable e-commerce platform for electronics and apparel.\",\r\n//     \"Status\": \"Pending\",\r\n//     \"Priority\": \"High\",\r\n//     \"Category\": \"Software Development\",\r\n//     \"Created_By\": \"692c00f06d7165a3c63b983d\",\r\n//     \"Project_Manager\": \"692c00f06d7165a3c63b983d\",\r\n//     \"Team_Members\": [\"692c00f06d7165a3c63b983d\",\"692c0bacc045141cb508e8d0\",\"692c0c4dc045141cb508e8d3\",\"692c0c8fc045141cb508e8d6\"],\r\n//     \"Started\": \"2025-10-15\",\r\n//     \"Deadline\": \"2026-02-28\",\r\n//     \"Note\": \"Integrate payment gateway and inventory management.\"\r\n//   }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9000/project/update/6952d6b0af3e7f1611f4463b",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"project",
+								"update",
+								"6952d6b0af3e7f1611f4463b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Project",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// {\r\n//   \"Name\": \"Website Redesign\",\r\n//   \"Description\": \"Redesign the company website to improve user experience and mobile responsiveness.\",\r\n//   \"Status\": \"Pending\",\r\n//   \"Priority\": \"High\",\r\n//   \"Category\": \"Design & Development\",\r\n//   \"Created_By\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Project_Manager\": \"692c00f06d7165a3c63b983d\",\r\n//   \"Team_Members\": [\"692c00f06d7165a3c63b983d\", \"692c0bacc045141cb508e8d0\", \"692c0c4dc045141cb508e8d3\",\"692c0c8fc045141cb508e8d6\"],\r\n//   \"Started\": \"2025-11-01\",\r\n//   \"Deadline\": \"2026-01-15\",\r\n//   \"Note\": \"Ensure SEO best practices are followed.\"\r\n// }\r\n \r\n {\r\n    \"Name\": \"E-commerce Platform\",\r\n    \"Description\": \"Build a scalable e-commerce platform for electronics and apparel.\",\r\n    \"Status\": \"Pending\",\r\n    \"Priority\": \"High\",\r\n    \"Category\": \"Software Development\",\r\n    \"Created_By\": \"692c00f06d7165a3c63b983d\",\r\n    \"Project_Manager\": \"692c00f06d7165a3c63b983d\",\r\n    \"Team_Members\": [\"692c00f06d7165a3c63b983d\",\"692c0bacc045141cb508e8d0\",\"692c0c4dc045141cb508e8d3\",\"692c0c8fc045141cb508e8d6\"],\r\n    \"Started\": \"2025-10-15\",\r\n    \"Deadline\": \"2026-02-28\",\r\n    \"Note\": \"Integrate payment gateway and inventory management.\"\r\n  }"
+						},
+						"url": {
+							"raw": "http://localhost:9000/project/delete/6952d6b0af3e7f1611f4463b",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"project",
+								"delete",
+								"6952d6b0af3e7f1611f4463b"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Tasks APIs",
+			"item": [
+				{
+					"name": "Create Tasks",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n// {\r\n//     \"Title\": \"Frontend Design\",\r\n//     \"Description\": \"Second tasks for project Alpha\",\r\n//     \"Status\": \"Pending\",\r\n//     \"Assigned_To\": \"695286854b72bf7ec6d27b10\",\r\n//     \"Project\": \"6952d829af3e7f1611f4463e\",\r\n//     \"Due_Date\": \"2026-01-15\"\r\n// }\r\n\r\n  {\r\n    \"Title\": \"Backend Design\",\r\n    \"Description\": \"First tasks for project Alpha\",\r\n    \"Status\": \"Pending\",\r\n    \"Assigned_To\": \"6952882f4b72bf7ec6d27b14\",\r\n    \"Project\": \"6952d829af3e7f1611f4463e\",\r\n    \"Due_Date\": \"2026-01-15\"\r\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9000/task/create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"task",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Tasks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:9000/task/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"task",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Task",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:9000/task/6952f660b63d469924c245cc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"task",
+								"6952f660b63d469924c245cc"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Task",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9000/task/updatee/6952f660b63d469924c245cc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"task",
+								"updatee",
+								"6952f660b63d469924c245cc"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Task",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9000/task/delete/6952f660b63d469924c245cc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9000",
+							"path": [
+								"task",
+								"delete",
+								"6952f660b63d469924c245cc"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					"// Get existing token and expiration\r",
+					"const token = pm.environment.get(\"token\");\r",
+					"const expiresAt = pm.environment.get(\"token_exp\");\r",
+					"\r",
+					"// Check if token is missing or expired\r",
+					"if (!token || !expiresAt || Date.now() > expiresAt) {\r",
+					"    console.log(\"🔄 Token missing or expired. Logging in...\");\r",
+					"\r",
+					"    // Send login request\r",
+					"    pm.sendRequest({\r",
+					"        url: \"http://localhost:5555/login\",  // <-- adjust your backend URL and port\r",
+					"        method: \"POST\",\r",
+					"        header: { \"Content-Type\": \"application/json\" },\r",
+					"        body: {\r",
+					"            mode: \"raw\",\r",
+					"            raw: JSON.stringify({\r",
+					"                email: \"test@mail.com\",\r",
+					"                password: \"123456\"\r",
+					"            })\r",
+					"        }\r",
+					"    }, function(err, res) {\r",
+					"        if (err || !res) {\r",
+					"            console.error(\"❌ Login failed\", err);\r",
+					"            return;\r",
+					"        }\r",
+					"\r",
+					"        let data;\r",
+					"        try {\r",
+					"            data = res.json(); // parse JSON safely\r",
+					"        } catch (e) {\r",
+					"            console.error(\"❌ Failed to parse login response\", e, \"Raw response:\", res.text());\r",
+					"            return;\r",
+					"        }\r",
+					"\r",
+					"        if (data && data.token) {\r",
+					"            // Save token and expiration\r",
+					"            pm.environment.set(\"token\", data.token);\r",
+					"            pm.environment.set(\"token_exp\", Date.now() + 60 * 60 * 1000); // 1 hour\r",
+					"            console.log(\"✅ New token saved:\", data.token);\r",
+					"        } else {\r",
+					"            console.warn(\"⚠️ No token found in login response:\", data);\r",
+					"        }\r",
+					"    });\r",
+					"} else {\r",
+					"    console.log(\"✅ Token exists and is valid:\", token);\r",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}
